@@ -1,0 +1,244 @@
+.services__head {
+  margin-bottom: var(--space-7);
+  max-width: 600px;
+}
+
+.services__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 60px 200px 1fr 60px;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+  transition: padding var(--transition-base);
+  position: relative;
+}
+
+.service-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 100%;
+  background: var(--color-bg-elevated);
+  transition: width var(--transition-base);
+  z-index: -1;
+}
+
+.service-row:hover::before {
+  width: 100%;
+}
+
+.service-row:hover {
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+}
+
+.service-row__num {
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  color: var(--color-primary);
+}
+
+.service-row__media {
+  width: 200px;
+  overflow: hidden;
+}
+
+.service-row__media .placeholder {
+  border-radius: 0;
+  transition: transform var(--transition-slow);
+}
+
+.service-row:hover .service-row__media .placeholder {
+  transform: scale(1.06);
+}
+
+.service-row__body {
+  max-width: 520px;
+}
+
+.service-row__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  margin-bottom: 0.5rem;
+  transition: color var(--transition-fast);
+}
+
+.service-row:hover .service-row__title {
+  color: var(--color-primary);
+}
+
+.service-row__desc {
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  margin-bottom: var(--space-2);
+}
+
+.service-row__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.service-row__tag {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-pill);
+}
+
+.service-row__link {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-md);
+  color: var(--color-text-muted);
+  transition: all var(--transition-base);
+  justify-self: end;
+}
+
+.service-row:hover .service-row__link {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-primary);
+  transform: rotate(-45deg);
+}
+.service-row__card{
+    width:100%;
+    height:200px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    border-radius:20px;
+    background:linear-gradient(135deg,#202020,#3d3d3d,#9b7b46);
+    color:#fff;
+    transition:.5s;
+}
+
+.service-row__card:hover{
+    transform:scale(1.05);
+}
+
+.service-row__initial{
+    font-size:4rem;
+    color:#d4af37;
+    font-weight:700;
+    letter-spacing:5px;
+}
+
+.service-row__label{
+    margin-top:10px;
+    font-size:1rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+@media (max-width: 992px) {
+  .service-row {
+    grid-template-columns: 40px 160px 1fr 48px;
+    gap: var(--space-3);
+  }
+
+  .service-row__media {
+    width: 160px;
+  }
+}
+
+@media (max-width: 768px) {
+  .service-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    padding: var(--space-3) 0;
+  }
+
+  .service-row__num {
+    font-size: var(--fs-sm);
+  }
+
+  .service-row__media {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .service-row__link {
+    display: none;
+  }
+
+  .service-row:hover {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+/* ==========================
+   Mobile Responsive
+========================== */
+
+@media (max-width: 768px) {
+
+  .service-row__media {
+    width: 100%;
+  }
+
+  .service-row__card {
+    height: 160px;
+    border-radius: 16px;
+    padding: 1rem;
+  }
+
+  .service-row__initial {
+    font-size: 3rem;
+    letter-spacing: 3px;
+  }
+
+  .service-row__label {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    text-align: center;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .service-row__media {
+    width: 100%;
+  }
+
+  .service-row__card {
+    height: 130px;
+    border-radius: 14px;
+    padding: 0.8rem;
+  }
+
+  .service-row__initial {
+    font-size: 2.3rem;
+    letter-spacing: 2px;
+  }
+
+  .service-row__label {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+}

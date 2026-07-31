@@ -1,0 +1,194 @@
+.about__inner {
+  display: grid;
+  grid-template-columns: 0.85fr 1fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+/* ==========================
+   Media
+========================== */
+
+.about__media {
+  position: relative;
+}
+
+.about__media-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #000;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 20px 60px rgba(0,0,0,.15);
+}
+
+/* Video */
+
+.about__video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .8s ease;
+}
+
+/* Hover Effect */
+
+.about__media:hover .about__video {
+  transform: scale(1.05);
+}
+
+/* Dark Overlay */
+
+.about__media-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,.25),
+    rgba(0,0,0,.08),
+    rgba(0,0,0,0)
+  );
+  pointer-events: none;
+}
+
+/* Decorative Border */
+
+.about__media-frame::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 18px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ==========================
+   Signature
+========================== */
+
+.about__signature {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+}
+
+.about__signature-name {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  font-style: italic;
+  color: var(--color-text);
+}
+
+.about__signature-role {
+  font-size: var(--fs-xs);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* ==========================
+   Content
+========================== */
+
+.about__content {
+  max-width: 560px;
+}
+
+.about__lead {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+}
+
+.about__text {
+  font-size: var(--fs-base);
+  line-height: 1.9;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+
+/* ==========================
+   Credentials
+========================== */
+
+.about__credentials {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.about__cred {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.about__cred-label {
+  font-size: var(--fs-xs);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+}
+
+.about__cred-value {
+  font-size: var(--fs-base);
+  color: var(--color-text);
+}
+
+/* ==========================
+   Responsive
+========================== */
+
+@media (max-width: 992px) {
+
+  .about__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .about__media {
+    max-width: 520px;
+    margin: auto;
+  }
+
+  .about__content {
+    max-width: 100%;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .about__media-frame {
+    border-radius: 18px;
+  }
+
+  .about__lead {
+    font-size: var(--fs-md);
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .about__cred {
+    grid-template-columns: 1fr;
+    gap: .3rem;
+  }
+
+  .about__media-frame {
+    aspect-ratio: 3 / 4;
+  }
+
+}
